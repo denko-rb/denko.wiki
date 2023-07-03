@@ -1,1 +1,1 @@
-Welcome to the denko wiki!
+Check out the roadmap for changes and new features [here](../Roadmap).
