@@ -62,7 +62,10 @@
 - SD card and filesystem support
 
 ## Performance
-- Don't use `def some_method(options={})` pattern anywhere other than initializers, for better performance. Use keyword args instead.
+- Don't use `def some_method(options={})` pattern other than for initializers. Use keyword args instead.
+- Use a 1-color C bitmap library to replace `Display::Canvas`
+  - Will actually be usable in mruby
+  - Will have more features out of the box
 
 ## Ideas for Major Changes
 - **Make all data transmission binary**
@@ -71,8 +74,3 @@
 - **Add a way for the board to tell us which functions it implements**
   - This would allow better optimization on different hardware. For example, one board might implement a `parallel_write` function for 8 pins of an HD44780 LCD, packed into one byte, reducing transmission, but other boards can fall back to `Board#digital_write`.
   - This also gives better error messages in Ruby, since unimplemented commands won't fail silently.
-
-- **Use a 1-color C bitmap library to replace `Display::Canvas`**
-  - Will actually be usable in mruby
-  - Will have more features out of the box
-
