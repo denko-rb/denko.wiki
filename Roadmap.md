@@ -5,12 +5,14 @@
 ## Breaking changes wanted in 0.14.0
 - Temperature/Humidity/Pressure Sensors
   - Make them class-compatible with a standardized interface:
-  - SI unit methods: `#temperature` `#humidity` `#pressure` in ºC, %RH and Pascals respectively
+  - SI unit methods: `#temperature` `#humidity` `#pressure` in ºC, %RH and Pascals, return values from `@state`.
   - Auto-conversion methods: `#temperature_fahrenheit` `#temperature_kelvin` `#pressure_atm` `#pressure_bar`
+  - Conversion methods are lazy.
+  - Callback receives hash arg with only `temperature:` `humdity:` `pressure:` keys.
   - Remove `[]` access
   - `#read` called on the sensor should update everything, including all sub-components
   - `#read_temperature` `#read_pressure` `#read_humidity` implemented for subcomponents as needed
-  - Standardize handling of CRC failures
+  - Standardize handling of CRC failures?
 
 - I2C
   - `Perhipheral#i2c_read` should only take `num_bytes` as ordinal arg, and `register:` should be a keyword arg
