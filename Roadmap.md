@@ -70,9 +70,11 @@
 
 ## Performance
 - Don't use `def some_method(options={})` pattern other than for initializers. Use keyword args instead.
+- Peripherals storing state in Array or Hash should always make one in `#initialize` and keep modifying it. Especially important on mruby.
 - Use a 1-color C bitmap library to replace `Display::Canvas`
   - Will actually be usable in mruby
   - Will have more features out of the box
+
 
 ## Ideas for Major Changes
 - **Make all data transmission binary**
