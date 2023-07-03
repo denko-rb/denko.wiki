@@ -27,8 +27,8 @@
 
 - Motor
   - Rename `Motor::L298` to better represent the class of full bridge motor drivers
-  - Create a class for continuous servos separate to positional
-  - Create a class for electronic speed controllers with same PWM style. Maybe the same class as continuous servo can work?
+  - Class for continuous servos separate to positional
+  - Class for electronic speed controllers with same PWM style. Maybe use continuous servo class?
   - Change `Stepper#cc` to `Stepper#ccw` for consistency
 
 
