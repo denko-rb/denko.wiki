@@ -1,5 +1,8 @@
 ## General
 - Support for all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
+- Better coverage of instance methods in all examples
+- Proper diagrams for all examples
+- More advanced examples with practical projects
 
 ## Breaking changes for 0.14.0
 - Temperature/Humidity/Pressure Sensors
