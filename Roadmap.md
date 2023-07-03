@@ -56,10 +56,10 @@
 - SD card and filesystem support
 
 ## Ideas for Major Changes
-- #### Make all data transmission binary
+- **Make all data transmission binary**
   - Right now, commands, pin numbers, and small pieces of data are ASCII, with larger data blocks (like SPI bytes) in binary. The parser on each ends unescapes. `Dino::Message` handles escaping for PC->Board, and each function on the board handles its own escaping for Board->PC.
 
-- #### Add a way for the board to tell us which functions it implements
+- **Add a way for the board to tell us which functions it implements**
   - This would allow better optimization on different hardware. For example, one board might implement a `parallel_write` function for 8 pins of an HD44780 LCD, packed into one byte, reducing transmission, but other boards can fall back to `Board#digital_write`.
   - This also gives better error messages in Ruby since unimplemented commands will not fail silently.
 
