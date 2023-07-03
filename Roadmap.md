@@ -1,8 +1,11 @@
 ## General
 - Support for all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
-- Better coverage of instance methods in all examples
-- Proper diagrams for all examples
+
+## Examples
+- Better coverage of instance methods
+- Proper diagrams
 - More advanced examples with practical projects
+- Explain that all callbacks happen in one thread per Board instance. Don't stay long in them. Use other threads for long operations.
 
 ## Breaking changes for 0.14.0
 - Temperature/Humidity/Pressure Sensors
@@ -48,6 +51,8 @@
 - Handle both pullup and pulldown resistors enabled at same time, like mruby gem
 - Handle inverted logic for `Digital:IO` peripherals
 - Figure out how to reuse, or reimplement in Ruby, IR protocols from [Arduino-IRremote](https://github.com/Arduino-IRremote/Arduino-IRremote) dependency. Do not include in sketch.
+- Make register listeners in the sketch not send a message for every read, only on changes, like digital listeners.
+- Loading `EEPROM::BuiltIn` is slow. Make it lazy.
 
 ## New Interfaces
 - CAN/TWAI support
@@ -55,6 +60,9 @@
 - MIDI support (doable in Ruby with existing UART support, and a Ruby MIDI gem?)
 - Bit banged implementation of I2C/Wire
 - SD card and filesystem support
+
+## Performance
+- Don't use `def some_method(options={})` pattern anywhere other than initializers, for better performance. Use keyword args instead.
 
 ## Ideas for Major Changes
 - **Make all data transmission binary**
@@ -64,5 +72,7 @@
   - This would allow better optimization on different hardware. For example, one board might implement a `parallel_write` function for 8 pins of an HD44780 LCD, packed into one byte, reducing transmission, but other boards can fall back to `Board#digital_write`.
   - This also gives better error messages in Ruby, since unimplemented commands won't fail silently.
 
-
+- **Use a 1-color C bitmap library to replace `Display::Canvas`**
+  - Will actually be usable in mruby
+  - Will have more features out of the box
 
