@@ -53,6 +53,7 @@
 - Figure out how to reuse, or reimplement in Ruby, IR protocols from [Arduino-IRremote](https://github.com/Arduino-IRremote/Arduino-IRremote) dependency. Do not include in sketch.
 - Make register listeners in the sketch not send a message for every read, only on changes, like digital listeners.
 - Loading `EEPROM::BuiltIn` is slow. Make it lazy.
+- ESP32 has input-only pins (34-39). Should prevent output on them.
 
 ## New Interfaces
 - CAN/TWAI support
