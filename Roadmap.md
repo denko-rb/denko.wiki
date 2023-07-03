@@ -42,11 +42,12 @@
 - Figure out OTA update support for ESP32 platform. It compiles but doesn't work.
 
 ## Feature Improvement
-- Allow multiple hardware SPI and I2C interfaces on a board to be used, specified by index similar to how UART is handled.
-- Allow PWM frequency selection on boards that support it.
+- Allow multiple hardware SPI and I2C interfaces on a board to be used, specified by index similar to how UART is handled
+- Allow PWM frequency selection on boards that support it
 - Handle open-drain input modes like mruby gem
-- Handle both pullup and pulldown resistors being enabled, like mruby gem
+- Handle both pullup and pulldown resistors enabled at same time, like mruby gem
 - Handle inverted logic for `Digital:IO` peripherals
+- Figure out how to reuse, or reimplement in Ruby, IR protocols from [Arduino-IRremote](https://github.com/Arduino-IRremote/Arduino-IRremote) dependency. Do not include in sketch.
 
 ## New Interfaces
 - CAN/TWAI support
@@ -61,7 +62,7 @@
 
 - **Add a way for the board to tell us which functions it implements**
   - This would allow better optimization on different hardware. For example, one board might implement a `parallel_write` function for 8 pins of an HD44780 LCD, packed into one byte, reducing transmission, but other boards can fall back to `Board#digital_write`.
-  - This also gives better error messages in Ruby since unimplemented commands will not fail silently.
+  - This also gives better error messages in Ruby, since unimplemented commands won't fail silently.
 
 
 
