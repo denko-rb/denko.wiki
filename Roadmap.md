@@ -1,7 +1,6 @@
 ## General
 - Support for all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
 
-
 ## Breaking changes for 0.14.0
 - Temperature/Humidity/Pressure Sensors
   - Make them class-compatible with a standardized interface:
@@ -33,9 +32,25 @@
   - Class for electronic speed controllers with same PWM style. Maybe use continuous servo class?
   - Change `Stepper#cc` to `Stepper#ccw` for consistency
 
+- Connection
+  - Change class name back to `Transport` for clarity.
 
+## Broken Hardware
+- Figure out OTA update support for ESP32 platform. It compiles but doesn't work.
 
+## Feature Improvement
+- Allow multiple hardware SPI and I2C interfaces on a board to be used, specified by index similar to how UART is handled.
+- Allow PWM frequency selection on boards that support it.
 
+## New Interfaces
+- CAN/TWAI support
+- I2S support
+- MIDI support (doable in Ruby with existing UART support, and a Ruby MIDI gem?)
+- Bit banged implementation of I2C/Wire
+- SD card and filesystem support
+
+## Major Changes
+- **Make all data transmission binary.** Right now, commands, pin numbers, and small pieces of data are ASCII, with larger data blocks (like SPI bytes) in binary. The parser on each ends unescapes. `Dino::Message` handles escaping for PC->Board, and each function on the board handles its own escaping for Board->PC.
 
 
 
