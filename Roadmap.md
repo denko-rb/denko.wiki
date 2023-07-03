@@ -1,12 +1,3 @@
-## General
-- Support for all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
-
-## Examples
-- Better coverage of instance methods
-- Proper diagrams
-- More advanced examples with practical projects
-- Explain that all callbacks happen in one thread per Board instance. Don't stay long in them. Use other threads for long operations.
-
 ## Breaking changes for 0.14.0
 - Temperature/Humidity/Pressure Sensors
   - Make them class-compatible with a standardized interface:
@@ -17,7 +8,7 @@
   - Remove `[]` access
   - `#read` called on the sensor should update everything, including all sub-components
   - `#read_temperature` `#read_pressure` `#read_humidity` implemented for subcomponents as needed
-  - Standardize handling of CRC failures?
+  - Standardize handling of CRC failures
 
 - I2C
   - `Perhipheral#i2c_read` should only take `num_bytes` as ordinal arg, and `register:` should be a keyword arg
@@ -41,6 +32,15 @@
 - Connection
   - Change class name back to `Transport` for clarity.
 
+## General
+- Support for all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
+
+## Examples
+- Better coverage of instance methods
+- Proper diagrams
+- More advanced examples with practical projects
+- Explain that all callbacks happen in one thread per Board instance. Don't stay long in them. Use other threads for long operations.
+
 ## Broken Hardware
 - Figure out OTA update support for ESP32 platform. It compiles but doesn't work.
 
@@ -60,6 +60,13 @@
 - MIDI support (doable in Ruby with existing UART support, and a Ruby MIDI gem?)
 - Bit banged implementation of I2C/Wire
 - SD card and filesystem support
+
+## New Transports
+- HTTP
+- MQTT :question:
+- ESP-NOW for ESP32/8266 :question:
+- Bluetooth Serial on ESP32 original or other classic Bluetooth boards :question:
+- BLE :question:
 
 ## Performance
 - Don't use `def some_method(options={})` pattern other than for initializers. Use keyword args instead.
