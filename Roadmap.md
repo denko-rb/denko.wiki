@@ -41,6 +41,9 @@
 ## Feature Improvement
 - Allow multiple hardware SPI and I2C interfaces on a board to be used, specified by index similar to how UART is handled.
 - Allow PWM frequency selection on boards that support it.
+- Handle open-drain input modes like mruby gem
+- Handle both pullup and pulldown resistors being enabled, like mruby gem
+- Handle inverted logic for `Digital:IO` peripherals
 
 ## New Interfaces
 - CAN/TWAI support
