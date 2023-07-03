@@ -2,7 +2,7 @@
 - Support for all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
 
 
-## 0.14.0
+## Breaking changes for 0.14.0
 - Temperature/Humidity/Pressure Sensors
   - Make them class-compatible with a standardized interface:
   - SI unit methods: `#temperature` `#humidity` `#pressure` in ºC, %RH and Pascals respectively
