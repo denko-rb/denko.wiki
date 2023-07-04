@@ -37,27 +37,27 @@
   - Change the build/core/variant names to EXACTLY match the Arduino core/variant names from their CLI. Eg. use `sam` instead of `sam3x`.
 
 ## General
-- Support for all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
+- Support all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
 
 ## Examples
 - Better coverage of instance methods
-- Proper diagrams
-- More advanced examples with practical projects
-- Explain that all callbacks happen in one thread per Board instance. Don't stay long in them. Use other threads for long operations.
+- Diagrams for all
+- Add more practical projects to the `examples/advanced` folder.
+- Explain callbacks happen in one thread per Board. Don't stay long in them. Use other threads for long operations.
 
 ## Broken Hardware
-- Figure out OTA update support for ESP32 platform. It compiles but doesn't work.
+- Fix OTA update for ESP32 platform. It compiles but doesn't work.
 
 ## Feature Improvement
-- Allow multiple hardware SPI and I2C interfaces on a board, specified by index, similar to how UART works
+- Use multiple hardware SPI and I2C interfaces on a board, specified by index, similar to how UART works
 - Allow PWM frequency selection on boards that support it
-- Handle open-drain input modes like mruby gem
+- Handle open-drain input modes, like mruby gem
 - Handle both pullup and pulldown resistors enabled at same time, like mruby gem
 - Handle inverted logic for `Digital:IO` peripherals
-- Figure out how to reuse, or reimplement in Ruby, IR protocols from [Arduino-IRremote](https://github.com/Arduino-IRremote/Arduino-IRremote) dependency. Do not include in sketch.
-- Make register listeners in the sketch not send a message for every read, only on changes, like digital listeners.
-- Loading `EEPROM::BuiltIn` is slow. Make it lazy.
-- ESP32 (original only) has input-only pins (34,35,36,39). They also have no pull resistors. Should prevent output on them. Also a general solution to handle other cases like this?
+- Reuse, or reimplement in Ruby, IR protocols from [Arduino-IRremote](https://github.com/Arduino-IRremote/Arduino-IRremote) dependency. Don't include in sketch.
+- Make register listeners in the sketch not send a message for every read, only changes, like digital listeners.
+- Loading entire EEPROM for `EEPROM::BuiltIn` is slow. Make it lazy.
+- ESP32 (original only) has input-only pins (34,35,36,39). They also have no pull resistors. Should prevent output on them. Also a general solution to handle other such cases?
 
 ## New Boards
 - STM32 Support
@@ -95,11 +95,11 @@
 - **Make all data transmission binary**
   - Right now, commands, pin numbers, and small pieces of data are ASCII, with larger data blocks (like SPI bytes) in binary. The receiving parser on each ends unescapes `\` and `\n`. `Dino::Message` escapes for PC->Board, and each function on the board handles its own escaping for Board->PC.
 
-- **Add a way for a connected board to tell us which functions it implements**
+- **Let the board tell us which functions it implements**
   - This would allow better optimization on different hardware. For example, one board might implement a `parallel_write` function for 8 pins of an HD44780 LCD, packed into one byte, reducing transmission, but other boards can fall back to 8x `digital_write`.
   - This also gives better error messages in Ruby, since unimplemented commands won't fail silently.
 
-- **Let the board tell us pin/peripheral symbols are defined in Arduino**
+- **Let the board tell us pin/peripheral symbols are defined by the Arduino framework**
   - This would either replace or augment [arduino-yaml-board-maps](https://github.com/denko-rb/arduino-yaml-board-maps), and look something like:
     ```C
     #ifdef A0
