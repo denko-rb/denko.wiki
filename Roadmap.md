@@ -103,7 +103,7 @@
   - This would either replace or augment [arduino-yaml-board-maps](https://github.com/denko-rb/arduino-yaml-board-maps), and look something like:
     ```C
     #ifdef A0
-      // Do something that sends "A0" (pin symbol as string) and its integer value to Ruby so we can build a map.
+      // Tell Ruby what integer pin "A0" maps to.
     #endif
     ```
   - This would also make it easier to check the number of usable I2C/SPI/UART etc, since the cores generally want to be compatible with libraries, so they standardize symbol definitions for those.
