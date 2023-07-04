@@ -40,8 +40,8 @@
 - Support all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
 
 ## Examples
-- Better coverage of instance methods
-- Diagrams for all
+- Complete coverage of instance methods for each peripheral
+- Diagrams for all examples
 - Add more practical projects to the `examples/advanced` folder.
 - Explain callbacks happen in one thread per Board. Don't stay long in them. Use other threads for long operations.
 
