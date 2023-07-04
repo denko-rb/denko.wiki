@@ -1,4 +1,7 @@
 ## Breaking changes for 0.14.0
+- CLI
+  - Change the build/core/variant names to EXACTLY match the Arduino core/variant names from their CLI. Eg. use `sam` instead of `sam3x`.
+
 - Temperature/Humidity/Pressure Sensors
   - Make them class-compatible with a standardized interface:
   - SI unit methods: `#temperature` `#humidity` `#pressure` in ºC, %RH and Pascals, return values from `@state`.
@@ -55,10 +58,19 @@
 - Loading `EEPROM::BuiltIn` is slow. Make it lazy.
 - ESP32 (original only) has input-only pins (34,35,36,39). They also have no pull resistors. Should prevent output on them. Also a general solution to handle other cases like this?
 
+## New Boards
+- STM32 Support
+  - The `mega` (default) firmware compiles and runs on the Nucleo 64 F446RE. Blinking LED from Ruby works
+  - Need validation of all the other features
+  - Some lower-end chips won't have enough flash storage. Need to reduce features in build.
+  - Some lower-end chips won't have enough timers for IR and Servo libraries to coexist.
+  - Need to figure out how to make pin maps for [arduino-yaml-board-maps](https://github.com/denko-rb/arduino-yaml-board-maps). Pinout diagrams with GPIO integers are available, but documentation and tutorials tend to prefer symbols in the `PA_0` style.
+  - There are **A LOT** of variants
+
 ## New Interfaces
+- MIDI support (doable in Ruby with existing UART support, and a Ruby MIDI gem?)
 - CAN/TWAI support
 - I2S support
-- MIDI support (doable in Ruby with existing UART support, and a Ruby MIDI gem?)
 - Bit banged implementation of I2C/Wire
 - SD card and filesystem support
 
