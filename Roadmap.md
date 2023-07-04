@@ -49,7 +49,7 @@
 - Figure out OTA update support for ESP32 platform. It compiles but doesn't work.
 
 ## Feature Improvement
-- Allow multiple hardware SPI and I2C interfaces on a board to be used, specified by index similar to how UART is handled
+- Allow multiple hardware SPI and I2C interfaces on a board, specified by index, similar to how UART works
 - Allow PWM frequency selection on boards that support it
 - Handle open-drain input modes like mruby gem
 - Handle both pullup and pulldown resistors enabled at same time, like mruby gem
