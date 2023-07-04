@@ -95,6 +95,15 @@
 - **Make all data transmission binary**
   - Right now, commands, pin numbers, and small pieces of data are ASCII, with larger data blocks (like SPI bytes) in binary. The receiving parser on each ends unescapes `\` and `\n`. `Dino::Message` escapes for PC->Board, and each function on the board handles its own escaping for Board->PC.
 
-- **Add a way for the board to tell us which functions it implements**
-  - This would allow better optimization on different hardware. For example, one board might implement a `parallel_write` function for 8 pins of an HD44780 LCD, packed into one byte, reducing transmission, but other boards can fall back to `Board#digital_write`.
+- **Add a way for a connected board to tell us which functions it implements**
+  - This would allow better optimization on different hardware. For example, one board might implement a `parallel_write` function for 8 pins of an HD44780 LCD, packed into one byte, reducing transmission, but other boards can fall back to 8x `digital_write`.
   - This also gives better error messages in Ruby, since unimplemented commands won't fail silently.
+
+- **Let the board tell us pin/peripheral symbols are defined in Arduino**
+  - This would either replace or augment [arduino-yaml-board-maps](https://github.com/denko-rb/arduino-yaml-board-maps), and look something like:
+    ```C
+    #ifdef A0
+      // Do something that sends "A0" (pin symbol as string) and its integer value to Ruby so we can build a map.
+    #endif
+    ```
+  - This would also make it easier to check the number of usable I2C/SPI/UART etc, since the cores generally want to be compatible with libraries, so they standardize symbol definitions for those.
