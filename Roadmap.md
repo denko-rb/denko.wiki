@@ -31,7 +31,8 @@
   - Change `Stepper#cc` to `Stepper#ccw` for consistency
 
 - Connection
-  - Change class name back to `Transport` for clarity.
+  - Change module name back to `Transport` for clarity.
+
 - CLI
   - Change the build/core/variant names to EXACTLY match the Arduino core/variant names from their CLI. Eg. use `sam` instead of `sam3x`.
 
