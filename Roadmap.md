@@ -99,7 +99,7 @@
   - This would allow better optimization on different hardware. For example, one board might implement a `parallel_write` function for 8 pins of an HD44780 LCD, packed into one byte, reducing transmission, but other boards can fall back to 8x `digital_write`.
   - This also gives better error messages in Ruby, since unimplemented commands won't fail silently.
 
-- **Let the board tell us pin/peripheral symbols are defined by the Arduino framework**
+- **Let the board tell us pin/peripheral symbols defined by the Arduino framework**
   - This would either replace or augment [arduino-yaml-board-maps](https://github.com/denko-rb/arduino-yaml-board-maps), and look something like:
     ```C
     #ifdef A0
