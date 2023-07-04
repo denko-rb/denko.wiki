@@ -1,6 +1,4 @@
 ## Breaking changes for 0.14.0
-- CLI
-  - Change the build/core/variant names to EXACTLY match the Arduino core/variant names from their CLI. Eg. use `sam` instead of `sam3x`.
 
 - Temperature/Humidity/Pressure Sensors
   - Make them class-compatible with a standardized interface:
@@ -34,6 +32,8 @@
 
 - Connection
   - Change class name back to `Transport` for clarity.
+- CLI
+  - Change the build/core/variant names to EXACTLY match the Arduino core/variant names from their CLI. Eg. use `sam` instead of `sam3x`.
 
 ## General
 - Support for all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
