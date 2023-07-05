@@ -82,7 +82,7 @@
 - Bluetooth Serial on ESP32 original or other classic Bluetooth boards :question:
 - BLE :question:
 
-## Performance
+## Performance (Ruby)
 - Don't use `def some_method(options={})` pattern other than for initializers. Use keyword args instead.
 - Peripherals storing state in Array or Hash should always make one in `#initialize` and keep modifying it. Especially important on mruby.
 - Same as above, but with the object that gets passed to callbacks, unless it's a single numeric
@@ -90,6 +90,8 @@
   - Will actually be usable in mruby
   - Will have more features out of the box
 
+## Performance (Arduino)
+- I2C on the SAMD21 is slower than it should be. It runs at whatever clock speed is requested, but there are large gaps between each set of 32 bytes sent, regardless of clock. Maybe too much unneeded setup happening for each call?
 
 ## Ideas for Major Changes
 - **Make all data transmission binary**
