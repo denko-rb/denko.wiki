@@ -98,9 +98,9 @@
   - [ ] Use macros in Arduino to tell the Ruby `Board` the full serial buffer size (probably within handshake)
   - [ ] Ruby `Board` should tell its `Transport` the buffer size. Right now it's set with a constant.
   - [ ] This shouldn't apply to TCP. This type of flow control should probably be disabled totally for TCP.
-- [ ] Similar to the Serial issue above, different boards have different I2C buffer sizes. Write performance is best when we use as much of it as possible.
-  - [ ] Use macros in Arduino to tell the Ruby `Board` what the I2C buffer size is
-  - [ ] Ruby `Board` sets its `#i2c_limit` to that value. Bus and Peripheral classes will use it.
+- [x] Similar to the Serial issue above, different boards have different I2C buffer sizes. Write performance is best when we use as much of it as possible.
+  - [x] Use macros in Arduino to tell the Ruby `Board` what the I2C buffer size is
+  - [x] Ruby `Board` sets its `#i2c_limit` to that value. Bus and Peripheral classes will use it.
 
 ## Ideas for Major Changes
 - [ ] **Make all data transmission binary**
