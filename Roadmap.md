@@ -93,11 +93,12 @@
 
 ## Performance (Arduino)
 - [x] I2C on the SAMD21 is slower than it should be. It runs at whatever clock speed is requested, but there are large gaps between each set of 32 bytes sent, regardless of clock. Maybe too much unneeded setup happening for each call?
-- [ ] Different boards have different size serial receive buffers. Write performance to the board is best when: the Transport in Ruby knows the buffer size, and tries to fill it, but the (physical) board is acknowledging every half buffer size bytes.
-  - [ ] Use macros in Arduino to change the acknowledgement threshold per board. Or set as part of pin map?
-  - [ ] Use macros in Arduino to tell the Ruby `Board` the full serial buffer size (probably within handshake)
-  - [ ] Ruby `Board` should tell its `Transport` the buffer size. Right now it's set with a constant.
+- [x] Different boards have different size serial receive buffers. Write performance to the board is best when: the Transport in Ruby knows the buffer size, and tries to fill it, but the (physical) board is acknowledging every half buffer size bytes.
+  - [x] Use macros in Arduino to change the acknowledgement threshold per board. Or set as part of pin map?
+  - [x] Use macros in Arduino to tell the Ruby `Board` the full serial buffer size (probably within handshake)
+  - [x] Ruby `Board` should tell its `Transport` the buffer size. Right now it's set with a constant.
   - [ ] This shouldn't apply to TCP. This type of flow control should probably be disabled totally for TCP.
+  - [ ] Handle the error case where the acknowledge threshold in Arduino is higher than the total buffer size in Ruby. Can happen if handshake goes wrong. Ruby just stops sending data. Should Arduino send a keep-alive Rx acknowledgement every few seconds?
 - [x] Similar to the Serial issue above, different boards have different I2C buffer sizes. Write performance is best when we use as much of it as possible.
   - [x] Use macros in Arduino to tell the Ruby `Board` what the I2C buffer size is
   - [x] Ruby `Board` sets its `#i2c_limit` to that value. Bus and Peripheral classes will use it.
