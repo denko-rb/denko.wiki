@@ -1,4 +1,4 @@
-## Breaking changes for 0.14.0
+## Breaking API changes for 0.14.0
 
 - [ ] Temperature/Humidity/Pressure Sensors
   - [ ] Make them class-compatible with a standardized interface:
@@ -18,6 +18,9 @@
 - [ ] AnalogIO
   - [ ] Remove `AnalogIO::Sensor` to avoid confusion with the `Sensor` module. `AnalogIO::Input` is enough.
   - [ ] Make the smoothing array size on `AnalogIO::Input` configurable
+
+- [ ] RotaryEncoder
+  - [ ] Change pin names to default `a:` and `b:`, but still accept "clock", "data", "clk", "dat", "dt" through pre-initialize filter. `a:` is clock, `b:` is data.
 
 - [ ] LED
   - [ ] RGB
