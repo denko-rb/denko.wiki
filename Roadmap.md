@@ -1,4 +1,4 @@
-## Breaking API changes for 0.14.0
+## Breaking changes for 0.14.0
 
 - [ ] Temperature/Humidity/Pressure Sensors
   - [ ] Make them class-compatible with a standardized interface:
