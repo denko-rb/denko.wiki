@@ -47,7 +47,7 @@
 
 ## Broken Hardware
 - [ ] Fix OTA update for ESP32 platform. It compiles but doesn't work.
-- [ ] I2C on SAMD21 can be flaky. This is most likely a serial buffer problem, because the acknowledge limits are set too low. See the "Performance (Arduino) section below.
+- [x] I2C on SAMD21 can be flaky. This is most likely a serial buffer problem, because the acknowledge limits are set too low. See the "Performance (Arduino) section below.
 
 ## Feature Improvement
 - [ ] Use multiple hardware SPI and I2C interfaces on a board, specified by index, similar to how UART works
