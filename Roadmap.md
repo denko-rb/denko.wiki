@@ -37,7 +37,12 @@
   - [ ] Change module name back to `Transport` for clarity.
 
 - [ ] CLI
-  - [ ] Change the build/core/variant names to EXACTLY match the Arduino core/variant names from their CLI. Eg. use `sam` instead of `sam3x`.
+  - [ ] Change the build target names to better represent the chip and manufacturer being supported:
+    - atmega168 (stripped down)
+    - atmega328 (full but add bit bang uart)
+    - atmega (catch-all atmega with no bit bang uart)
+    - atsam3x
+    - atsamd21
 
 ## General
 - Support all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
