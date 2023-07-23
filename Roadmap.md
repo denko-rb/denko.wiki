@@ -36,6 +36,9 @@
 - [ ] Connection
   - [ ] Change module name back to `Transport` for clarity.
 
+- [ ] Board
+  - [ ] Change "micro_delay" to "micro_sleep" everywhere for consistency.
+
 - [ ] CLI
   - [ ] Change the build target names to better represent the chip and manufacturer being supported:
     - atmega168 (stripped down)
