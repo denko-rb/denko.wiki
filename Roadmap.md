@@ -1,6 +1,7 @@
 ## Breaking changes for 0.14.0
 
 - [ ] Temperature/Humidity/Pressure Sensors
+  - [ ] Update interface for DHT, DS18B20 and HTU21D sensors to match the other newly added ones.
   - [ ] Make them class-compatible with a standardized interface:
   - [ ] SI unit methods: `#temperature` `#humidity` `#pressure` in ºC, %RH and Pascals, return values from `@state`.
   - [ ] Auto-conversion methods: `#temperature_fahrenheit` `#temperature_kelvin` `#pressure_atm` `#pressure_bar`
