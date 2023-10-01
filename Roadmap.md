@@ -3,14 +3,14 @@
 - [ ] Temperature/Humidity/Pressure Sensors
   - [ ] Update interface for DHT, DS18B20 and HTU21D sensors to match the other newly added ones.
   - [ ] Make them class-compatible with a standardized interface:
-  - [ ] SI unit methods: `#temperature` `#humidity` `#pressure` in ºC, %RH and Pascals, return values from `@state`.
-  - [ ] Auto-conversion methods: `#temperature_fahrenheit` `#temperature_kelvin` `#pressure_atm` `#pressure_bar`
-  - [ ] Conversion methods are lazy. Don't happen within the callback `#update` loop.
-  - [ ] Callback receives hash arg with only `temperature:` `humdity:` `pressure:` keys.
-  - [ ] Remove `[]` access
-  - [ ] `#read` called on the sensor should update everything, including all sub-components
-  - [ ] `#read_temperature` `#read_pressure` `#read_humidity` implemented for subcomponents as needed
-  - [ ] Standardize handling of CRC failures
+    - [ ] SI unit methods: `#temperature` `#humidity` `#pressure` in ºC, %RH and Pascals, return values from `@state`.
+    - [ ] Auto-conversion methods: `#temperature_fahrenheit` `#temperature_kelvin` `#pressure_atm` `#pressure_bar`
+    - [ ] Conversion methods are lazy. Don't happen within the callback `#update` loop.
+    - [ ] Callback receives hash arg with only `temperature:` `humdity:` `pressure:` keys.
+    - [ ] Remove `[]` access
+    - [ ] `#read` called on the sensor should update everything, including all sub-components
+    - [ ] `#read_temperature` `#read_pressure` `#read_humidity` implemented for subcomponents as needed
+    - [ ] Standardize handling of CRC failures
 
 - [ ] I2C
   - [ ] `Perhipheral#i2c_read` should only take `num_bytes` as ordinal arg, and `register:` should be a keyword arg
