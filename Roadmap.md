@@ -58,7 +58,7 @@
 - [ ] Explain callbacks happen in one thread per Board. Don't stay long in them. Use other threads for long operations.
 
 ## Broken Hardware
-- [ ] Fix OTA update for ESP32 platform. It compiles but doesn't work.
+- [x] Fix OTA update for ESP32 platform. It compiles but doesn't work.
 - [x] I2C on SAMD21 can be flaky. This is most likely a serial buffer problem, because the acknowledge limits are set too low. See the "Performance (Arduino) section below.
 
 ## Feature Improvement
