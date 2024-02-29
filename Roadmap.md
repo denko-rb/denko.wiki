@@ -12,21 +12,21 @@
     - [ ] `#read_temperature` `#read_pressure` `#read_humidity` implemented for subcomponents as needed
     - [ ] Standardize handling of CRC failures
 
-- [ ] I2C
-  - [ ] `Perhipheral#i2c_read` should only take `num_bytes` as ordinal arg, and `register:` should be a keyword arg
-  - [ ] Above change should apply to `I2C::Bus#read` and `Board#i2c_read` as well, swapping argument order and defaulting `register` to `nil`
+- [x] I2C
+  - [x] `Perhipheral#i2c_read` should only take `num_bytes` as ordinal arg, and `register:` should be a keyword arg
 
-- [ ] AnalogIO
-  - [ ] Remove `AnalogIO::Sensor` to avoid confusion with the `Sensor` module. `AnalogIO::Input` is enough.
-  - [ ] Make the smoothing array size on `AnalogIO::Input` configurable
+- [x] AnalogIO
+  - [x] Remove `AnalogIO::Sensor` to avoid confusion with the `Sensor` module. `AnalogIO::Input` is enough.
+  - [x] Make the smoothing array size on `AnalogIO::Input` configurable.
+  - [ ] Add tests for smoothing.
 
 - [ ] RotaryEncoder
   - [ ] Change pin names to default `a:` and `b:`, but still accept "clock", "data", "clk", "dat", "dt" through pre-initialize filter. `a:` is clock, `b:` is data.
 
-- [ ] LED
-  - [ ] RGB
-    - [ ] Change `#write` to take 3 ordinal args (red, green, blue in that order) instead of an array.
-    - [ ] Change `#color` so it doesn't handle an array, always color symbol. Use `#write` with `*array` instead.
+- [x] LED
+  - [x] RGB
+    - [x] Change `#write` to take 3 ordinal args (red, green, blue in that order) instead of an array.
+    - [x] Change `#color` so it doesn't handle an array, always color symbol. Use `#write` with `*array` instead.
 
 - [ ] Motor
   - [ ] Rename `Motor::L298` to better represent the class of full bridge motor drivers
