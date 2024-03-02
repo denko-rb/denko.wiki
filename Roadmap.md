@@ -34,17 +34,10 @@
   - [ ] Class for electronic speed controllers with same PWM style. Maybe use continuous servo class?
   - [ ] Change `Stepper#cc` to `Stepper#ccw` for consistency
 
-- [ ] Connection
-  - [ ] Change module name back to `Transport` for clarity.
-
-- [ ] Board
-  - [ ] Change "micro_delay" to "micro_sleep" everywhere for consistency.
-
-- [ ] CLI
-  - [ ] Change the build target names to better represent the chip and manufacturer being supported:
+- [x] CLI
+  - [x] Change the build target names to better represent the chip and manufacturer being supported:
     - atmega168 (stripped down)
-    - atmega328 (full but add bit bang uart)
-    - atmega (catch-all atmega with no bit bang uart)
+    - atmega (catch-all atmega with bit bang UART)
     - atsam3x
     - atsamd21
 
