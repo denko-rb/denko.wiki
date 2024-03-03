@@ -31,7 +31,7 @@
   - [ ] Rename `Motor::L298` to better represent the class of full bridge motor drivers
   - [ ] Class for continuous servos separate to positional
   - [ ] Class for electronic speed controllers with same PWM style. Maybe use continuous servo class?
-  - [ ] Change `Stepper#cc` to `Stepper#ccw` for consistency
+  - [x] Change `Stepper#cc` to `Stepper#ccw` for consistency
 
 - [x] CLI
   - [x] Change the build target names to better represent the chip and manufacturer being supported:
