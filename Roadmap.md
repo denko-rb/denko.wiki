@@ -19,8 +19,8 @@
   - [x] Make the smoothing array size on `AnalogIO::Input` configurable.
   - [ ] Add tests for smoothing.
 
-- [ ] RotaryEncoder
-  - [ ] Change pin names to default `a:` and `b:`, but still accept "clock", "data", "clk", "dat", "dt" through pre-initialize filter. `a:` is clock, `b:` is data.
+- [x] RotaryEncoder
+  - [x] Change pin names to default `a:` and `b:`, but still accept "clock", "data", "clk", "dt" through pre-initialize filter. `a:` is clock, `b:` is data.
 
 - [x] LED
   - [x] RGB
