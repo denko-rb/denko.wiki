@@ -1,44 +1,15 @@
-## Breaking changes for 0.14.0
+## For v0.15.0
 
-- [x] Temperature/Humidity/Pressure Sensors
-  - [x] Update interface for DHT, DS18B20 and HTU21D sensors to match the other newly added ones.
-  - [x] Make them class-compatible with a standardized interface:
-    - [x] SI unit methods: `#temperature` `#humidity` `#pressure` in ºC, %RH and Pascals, return values from `@state`.
-    - [x] Auto-conversion methods: `#temperature_f` `#temperature_k` `#pressure_atm` `#pressure_bar`
-    - [x] Conversion methods are lazy. Don't happen within the callback `#update` loop.
-    - [x] Callback receives hash arg with only `temperature:` `humdity:` `pressure:` keys.
-    - [x] Remove `[]` access
-    - [x] `#read` called on the sensor should update everything, including all sub-components
+- [ ] Temperature/Humidity/Pressure Sensors
     - [ ] Standardize handling of CRC failures
 
-- [x] I2C
-  - [x] `Perhipheral#i2c_read` should only take `num_bytes` as ordinal arg, and `register:` should be a keyword arg
-
-- [x] AnalogIO
-  - [x] Remove `AnalogIO::Sensor` to avoid confusion with the `Sensor` module. `AnalogIO::Input` is enough.
-  - [x] Make the smoothing array size on `AnalogIO::Input` configurable.
+- [ ] AnalogIO
   - [ ] Add tests for smoothing.
-
-- [x] RotaryEncoder
-  - [x] Change pin names to default `a:` and `b:`, but still accept "clock", "data", "clk", "dt" through pre-initialize filter. `a:` is clock, `b:` is data.
-
-- [x] LED
-  - [x] RGB
-    - [x] Change `#write` to take 3 ordinal args (red, green, blue in that order) instead of an array.
-    - [x] Change `#color` so it doesn't handle an array, always color symbol. Use `#write` with `*array` instead.
 
 - [ ] Motor
   - [ ] Rename `Motor::L298` to better represent the class of full bridge motor drivers
   - [ ] Class for continuous servos separate to positional
   - [ ] Class for electronic speed controllers with same PWM style. Maybe use continuous servo class?
-  - [x] Change `Stepper#cc` to `Stepper#ccw` for consistency
-
-- [x] CLI
-  - [x] Change the build target names to better represent the chip and manufacturer being supported:
-    - atmega168 (stripped down)
-    - atmega (catch-all atmega with bit bang UART)
-    - atsam3x
-    - atsamd21
 
 ## General
 - Support all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
@@ -50,8 +21,6 @@
 - [ ] Explain callbacks happen in one thread per Board. Don't stay long in them. Use other threads for long operations.
 
 ## Broken Hardware
-- [x] Fix OTA update for ESP32 platform. It compiles but doesn't work.
-- [x] I2C on SAMD21 can be flaky. This is most likely a serial buffer problem, because the acknowledge limits are set too low. See the "Performance (Arduino) section below.
 
 ## Feature Improvement
 - [ ] Use multiple hardware SPI and I2C interfaces on a board, specified by index, similar to how UART works
@@ -96,16 +65,12 @@
   - Will have more features out of the box
 
 ## Performance (Arduino)
-- [x] I2C on the SAMD21 is slower than it should be. It runs at whatever clock speed is requested, but there are large gaps between each set of 32 bytes sent, regardless of clock. Maybe too much unneeded setup happening for each call?
 - [x] Different boards have different size serial receive buffers. Write performance to the board is best when: the Transport in Ruby knows the buffer size, and tries to fill it, but the (physical) board is acknowledging every half buffer size bytes.
   - [x] Use macros in Arduino to change the acknowledgement threshold per board. Or set as part of pin map?
   - [x] Use macros in Arduino to tell the Ruby `Board` the full serial buffer size (probably within handshake)
   - [x] Ruby `Board` should tell its `Transport` the buffer size. Right now it's set with a constant.
   - [ ] This shouldn't apply to TCP. This type of flow control should probably be disabled totally for TCP.
   - [ ] Handle the error case where the acknowledge threshold in Arduino is higher than the total buffer size in Ruby. Can happen if handshake goes wrong. Ruby just stops sending data. Should Arduino send a keep-alive Rx acknowledgement every few seconds?
-- [x] Similar to the Serial issue above, different boards have different I2C buffer sizes. Write performance is best when we use as much of it as possible.
-  - [x] Use macros in Arduino to tell the Ruby `Board` what the I2C buffer size is
-  - [x] Ruby `Board` sets its `#i2c_limit` to that value. Bus and Peripheral classes will use it.
 
 ## Ideas for Major Changes
 - [ ] **Make all data transmission binary**
