@@ -11,13 +11,10 @@
   - [ ] Class for continuous servos separate to positional
   - [ ] Class for electronic speed controllers with same PWM style. Maybe use continuous servo class?
 
-## General
-- Support all peripherals marked with a :heart: in [HARDWARE.md](../blob/master/HARDWARE.md)
-
 ## Examples
-- Complete coverage of instance methods for each peripheral
-- Diagrams for all examples
-- Add more practical projects to the `examples/advanced` folder.
+- [ ] Complete coverage of instance methods for each peripheral
+- [ ] Diagrams for all examples
+- [ ] Add more practical projects to the `examples/advanced` folder.
 - [ ] Explain callbacks happen in one thread per Board. Don't stay long in them. Use other threads for long operations.
 
 ## Broken Hardware
