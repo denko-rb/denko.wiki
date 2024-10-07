@@ -21,6 +21,7 @@
 - [ ] Explain callbacks happen in one thread per Board. Don't stay long in them. Use other threads for long operations.
 
 ## Broken Hardware
+- [ ] ESP32 USB-CDC broken on all variants. Needs to be fixed in Arduino core.
 
 ## Feature Improvement
 - [ ] Use multiple hardware SPI and I2C interfaces on a board, specified by index, similar to how UART works
