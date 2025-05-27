@@ -28,7 +28,6 @@
 - [ ] Handle inverted logic for `Digital:IO` peripherals
 - [ ] Reuse, or reimplement in Ruby, IR protocols from [Arduino-IRremote](https://github.com/Arduino-IRremote/Arduino-IRremote) dependency. Don't include in sketch.
 - [ ] Make register listeners in the sketch not send a message for every read, only changes, like digital listeners.
-- [ ] Loading entire EEPROM for `EEPROM::BuiltIn` is slow. Make it lazy.
 - [ ] ESP32 (original only) has input-only pins (34,35,36,39). They also have no pull resistors. Should prevent output on them. Also a general solution to handle other such cases?
 
 ## New Boards
@@ -44,7 +43,6 @@
 - [ ] MIDI support (doable in Ruby with existing UART support, and a Ruby MIDI gem?)
 - [ ] CAN/TWAI support
 - [ ] I2S support
-- [ ] Bit banged implementation of I2C/Wire
 - [ ] SD card and filesystem support
 
 ## New Transports
@@ -53,14 +51,6 @@
 - [ ] ESP-NOW for ESP32/8266 :question:
 - [ ] Bluetooth Serial on ESP32 original or other classic Bluetooth boards :question:
 - [ ] BLE :question:
-
-## Performance (Ruby)
-- [ ] Don't use `def some_method(options={})` pattern other than for initializers. Use keyword args instead.
-- [ ] Peripherals storing state in Array or Hash should always make one in `#initialize` and keep modifying it. Especially important on mruby.
-- [ ] Same as above, but with the object that gets passed to callbacks, unless it's a single numeric
-- [ ] Use a 1-color C bitmap library to replace `Display::Canvas`
-  - Will actually be usable in mruby
-  - Will have more features out of the box
 
 ## Performance (Arduino)
 - [x] Different boards have different size serial receive buffers. Write performance to the board is best when: the Transport in Ruby knows the buffer size, and tries to fill it, but the (physical) board is acknowledging every half buffer size bytes.
